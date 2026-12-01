@@ -1,0 +1,27 @@
+class Solution:
+    def mostPopularCreator(self, creators: list[str], ids: list[str], views: list[int]) -> list[list[str]]:
+
+        total = {}
+        best = {}
+
+        for i in range(len(creators)):
+            c = creators[i]
+            vid = ids[i]
+            v = views[i]
+
+            total[c] = total.get(c, 0) + v
+
+            if c not in best:
+                best[c] = (v, vid)
+            elif v > best[c][0] or (v == best[c][0] and vid < best[c][1]):
+                best[c] = (v, vid)
+
+        max_views = max(total.values())
+
+        ans = []
+
+        for c in total:
+            if total[c] == max_views:
+                ans.append([c, best[c][1]])
+
+        return ans
